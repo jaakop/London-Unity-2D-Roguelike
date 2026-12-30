@@ -4,7 +4,7 @@ public class TurnManager
 {
     public event System.Action OnTick;
 
-   private int m_TurnCount;
+    private int m_TurnCount;
 
     public bool Waiting = false;
 
