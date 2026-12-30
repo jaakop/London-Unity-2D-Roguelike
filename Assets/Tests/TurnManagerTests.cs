@@ -5,19 +5,24 @@ using UnityEngine.TestTools;
 
 public class TurnManagerTests
 {
+    private TurnManager turnManager;
+
+    [SetUp]
+    public void SetUp()
+    {
+        turnManager = new TurnManager();
+    }
+
     // A Test behaves as an ordinary method
     [Test]
     public void TurnManagerIsNotWaitingOnInit()
     {
-        TurnManager turnManager = new TurnManager();
         Assert.IsFalse(turnManager.Waiting);
     }
 
     [Test]
     public void TurnManagerTickInvokeTickEvent()
     {
-        TurnManager turnManager = new TurnManager();
-        
         bool tickInvoked = false;
         turnManager.OnTick += () => tickInvoked = true;
         turnManager.Tick();
