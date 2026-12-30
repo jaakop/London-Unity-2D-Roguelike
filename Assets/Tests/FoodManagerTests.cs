@@ -2,20 +2,18 @@ using System.Collections;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using Moq;
 
 public class FoodManagerTests
 {
     private FoodManager foodManager;
-
-    private class MockFoodInterface : IFoodInterface
-    {
-        public void UpdateFoodLabel(int foodCount) { }
-    }
+    private Mock<IFoodInterface> foodInterface;
 
     [SetUp]
     public void Setup()
     {
-        foodManager = new FoodManager(10, new MockFoodInterface());
+        foodInterface = new Mock<IFoodInterface>();
+        foodManager = new FoodManager(10, foodInterface.Object);
     }
 
     [Test]
@@ -47,5 +45,42 @@ public class FoodManagerTests
         bool result = foodManager.ConsumeFood(10);
         Assert.IsTrue(result);
         Assert.AreEqual(0, foodManager.FoodCount);
+    }
+
+    [Test]
+    public void ConstructorUpdatesFoodLabelWithInitialAmount()
+    {
+        foodInterface.Verify(m => m.UpdateFoodLabel(10), Times.Once);
+        foodInterface.VerifyNoOtherCalls();
+    }
+
+    [Test]
+    public void AddFoodUpdatesFoodLabelWithNewAmount()
+    {
+        foodManager.AddFood(5);
+
+        foodInterface.Verify(m => m.UpdateFoodLabel(10), Times.Once);
+        foodInterface.Verify(m => m.UpdateFoodLabel(15), Times.Once);
+        foodInterface.VerifyNoOtherCalls();
+    }
+
+    [TestCase(5u, 5)]
+    [TestCase(10u, 0)]
+    public void ConsumeFoodUpdatesFoodLabelWithRemainingAmount(uint amount, int expected)
+    {
+        foodManager.ConsumeFood(amount);
+
+        foodInterface.Verify(m => m.UpdateFoodLabel(10), Times.Once);
+        foodInterface.Verify(m => m.UpdateFoodLabel(expected), Times.Once);
+        foodInterface.VerifyNoOtherCalls();
+    }
+
+    [Test]
+    public void ConsumeFoodDoesNotUpdateFoodLabelWhenNotEnoughFood()
+    {
+        foodManager.ConsumeFood(15);
+
+        foodInterface.Verify(m => m.UpdateFoodLabel(10), Times.Once);
+        foodInterface.VerifyNoOtherCalls();
     }
 }
