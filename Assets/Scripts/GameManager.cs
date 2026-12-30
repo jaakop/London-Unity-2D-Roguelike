@@ -9,11 +9,12 @@ public class GameManager : MonoBehaviour
     public PlayerController PlayerController;
 
     public TurnManager TurnManager { get; private set; }
+    public FoodManager FoodManager { get; private set; }
 
     public UIDocument UIDoc;
-    private Label m_FoodLabel;
+    
+    private FoodInterface m_FoodInterface;
 
-    private int m_FoodAmount = 100;
     private int m_CurrentLevel = 1;
 
     private VisualElement m_GameOverPanel;
@@ -36,7 +37,8 @@ public class GameManager : MonoBehaviour
         TurnManager = new TurnManager();
         TurnManager.OnTick += OnTurnHappen;
 
-        m_FoodLabel = UIDoc.rootVisualElement.Q<Label>("FoodLabel");
+        m_FoodInterface = GetComponent<FoodInterface>();
+        m_FoodInterface.Initialize(UIDoc);
 
         m_GameOverPanel = UIDoc.rootVisualElement.Q<VisualElement>("GameOverPanel");
         m_GameOverMessage = m_GameOverPanel.Q<Label>("GameOverMessage");
@@ -48,8 +50,7 @@ public class GameManager : MonoBehaviour
         m_GameOverPanel.style.visibility = Visibility.Hidden;
 
         m_CurrentLevel = 1;
-        m_FoodAmount = 20;
-        m_FoodLabel.text = "Food : " + m_FoodAmount;
+        FoodManager = new FoodManager(20, m_FoodInterface);
 
         BoardManager.Clean();
         BoardManager.Init();
@@ -70,14 +71,9 @@ public class GameManager : MonoBehaviour
 
     void OnTurnHappen()
     {
-        ChangeFood(-1);
-    }
-    public void ChangeFood(int amount)
-    {
-        m_FoodAmount += amount;
-        m_FoodLabel.text = "Food : " + m_FoodAmount;
+        FoodManager.ConsumeFood(1);
 
-        if (m_FoodAmount <= 0)
+        if (FoodManager.FoodCount <= 0)
         {
             m_GameOverPanel.style.visibility = Visibility.Visible;
             m_GameOverMessage.text = "Game Over!\n\nYou traveled through " + m_CurrentLevel + " levels";

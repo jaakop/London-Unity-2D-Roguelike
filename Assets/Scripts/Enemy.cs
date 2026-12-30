@@ -115,7 +115,7 @@ public class Enemy : CellObject
             || (yDist == 0 && absXDist == 1))
         {
             //we are adjacent to the player, attack!
-            GameManager.Instance.ChangeFood(-3);
+            GameManager.Instance.FoodManager.ConsumeFood(3);
             m_Animator.SetTrigger("Attack");
         }
         else

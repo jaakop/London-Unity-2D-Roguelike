@@ -7,10 +7,15 @@ public class FoodManagerTests
 {
     private FoodManager foodManager;
 
+    private class MockFoodInterface : IFoodInterface
+    {
+        public void UpdateFoodLabel(int foodCount) { }
+    }
+
     [SetUp]
     public void Setup()
     {
-        foodManager = new FoodManager(10);
+        foodManager = new FoodManager(10, new MockFoodInterface());
     }
 
     [Test]

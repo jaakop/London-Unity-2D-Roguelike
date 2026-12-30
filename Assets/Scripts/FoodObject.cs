@@ -7,6 +7,6 @@ public class FoodObject : CellObject
    {
        Destroy(gameObject);
       
-       GameManager.Instance.ChangeFood(AmountGranted);
+       GameManager.Instance.FoodManager.AddFood((uint)AmountGranted);
    }
 }
