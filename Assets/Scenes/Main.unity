@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 188897841}
   - component: {fileID: 188897840}
+  - component: {fileID: 188897842}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -166,6 +167,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &188897842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 188897839}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b84c86f88d47814ca2b91be14665c19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Main::FoodInterface
 --- !u!1 &509800633
 GameObject:
   m_ObjectHideFlags: 0
@@ -402,7 +415,7 @@ GameObject:
   m_IsActive: 1
 --- !u!212 &843945469
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -459,6 +472,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!4 &843945470
 Transform:
   m_ObjectHideFlags: 0
