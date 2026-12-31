@@ -15,15 +15,23 @@ public class PlayerMovement
 
     public void Move(Vector2Int direction)
     {
-        // Get the current player position
-        Vector2Int currentPos = new Vector2Int(1, 1); // Assuming starting position is (1,1)
-        Vector2Int newCellTarget = currentPos + direction;
+        Vector2Int newCellTarget = m_CellPosition + direction;
 
         CellData cellData = m_Board.GetCellData(newCellTarget);
         if (cellData != null && cellData.Passable)
         {
-            // Move the player to the new cell
-            currentPos = newCellTarget;
+            if(cellData.ContainedObject != null)
+            {
+                if(cellData.ContainedObject.PlayerWantsToEnter())
+                {
+                    m_CellPosition = newCellTarget;
+                    cellData.ContainedObject.PlayerEntered();
+                }
+            }
+            else
+            {
+                m_CellPosition = newCellTarget;
+            }
         }
     }
 }
