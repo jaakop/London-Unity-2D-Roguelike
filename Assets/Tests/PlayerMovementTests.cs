@@ -77,7 +77,7 @@ public class PlayerMovementTests
     [Test]
     public void MoveDoesNotUpdatePositionWhenPlayerCantEnterCellObject()
     {
-        var cellObjectMock = new Mock<CellObject>();
+        var cellObjectMock = new Mock<ICellObject>();
         cellObjectMock.Setup(cellObject => cellObject.PlayerWantsToEnter()).Returns(false);
         boardMock.Setup(b => b.GetCellData(It.IsAny<Vector2Int>()))
             .Returns(new CellData { Passable = true, ContainedObject = cellObjectMock.Object });
@@ -90,7 +90,7 @@ public class PlayerMovementTests
     [Test]
     public void MoveUpdatesPositionWhenPlayerCanEnterCellObject()
     {
-        var cellObjectMock = new Mock<CellObject>();
+        var cellObjectMock = new Mock<ICellObject>();
         cellObjectMock.Setup(cellObject => cellObject.PlayerWantsToEnter()).Returns(true);
         boardMock.Setup(b => b.GetCellData(It.IsAny<Vector2Int>()))
             .Returns(new CellData { Passable = true, ContainedObject = cellObjectMock.Object });
@@ -103,7 +103,7 @@ public class PlayerMovementTests
     [Test]
     public void MoveCallsPlayerEnteredOnCellObjectWhenPlayerCanEnter()
     {
-        var cellObjectMock = new Mock<CellObject>();
+        var cellObjectMock = new Mock<ICellObject>();
         cellObjectMock.Setup(cellObject => cellObject.PlayerWantsToEnter()).Returns(true);
         boardMock.Setup(b => b.GetCellData(It.IsAny<Vector2Int>()))
             .Returns(new CellData { Passable = true, ContainedObject = cellObjectMock.Object });
@@ -116,7 +116,7 @@ public class PlayerMovementTests
     [Test]
     public void MoveDoesNotCallPlayerEnteredOnCellObjectWhenPlayerCantEnter()
     {
-        var cellObjectMock = new Mock<CellObject>();
+        var cellObjectMock = new Mock<ICellObject>();
         cellObjectMock.Setup(cellObject => cellObject.PlayerWantsToEnter()).Returns(false);
         boardMock.Setup(b => b.GetCellData(It.IsAny<Vector2Int>()))
             .Returns(new CellData { Passable = true, ContainedObject = cellObjectMock.Object });

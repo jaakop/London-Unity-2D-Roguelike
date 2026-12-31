@@ -1,19 +1,19 @@
 using UnityEngine;
 
-public class CellObject : MonoBehaviour
+public class CellObject : MonoBehaviour, ICellObject
 {
-   protected Vector2Int m_Cell;
-   public virtual void Init(Vector2Int cell)
-   {
-      m_Cell = cell;
-   }
+    protected Vector2Int m_Cell;
+    public virtual void Init(Vector2Int cell)
+    {
+        m_Cell = cell;
+    }
 
-   public virtual void PlayerEntered()
-   {
+    public virtual void PlayerEntered()
+    {
 
-   }
-   public virtual bool PlayerWantsToEnter()
-   {
-      return true;
-   }
+    }
+    public virtual bool PlayerWantsToEnter()
+    {
+        return true;
+    }
 }
