@@ -110,7 +110,7 @@ public class PlayerController : MonoBehaviour
         if (hasMoved)
         {
             //check if the new position is passable, then move there if it is.
-            BoardManager.CellData cellData = m_Board.GetCellData(newCellTarget);
+            CellData cellData = m_Board.GetCellData(newCellTarget);
 
             if (cellData != null && cellData.Passable)
             {

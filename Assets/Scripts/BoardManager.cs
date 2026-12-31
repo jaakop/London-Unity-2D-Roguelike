@@ -3,13 +3,8 @@ using UnityEngine.Tilemaps;
 using System.Collections.Generic;
 using System.Linq;
 
-public class BoardManager : MonoBehaviour
+public partial class BoardManager : MonoBehaviour, IBoard
 {
-    public class CellData
-    {
-        public bool Passable;
-        public CellObject ContainedObject;
-    }
 
     private CellData[,] m_BoardData;
     private Tilemap m_Tilemap;
