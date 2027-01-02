@@ -5,7 +5,6 @@ public class PlayerController : MonoBehaviour, ICharacterMover
 {
     private PlayerMovement m_PlayerMovement;
     private BoardManager m_Board;
-    private Vector2Int m_CellPosition;
     private bool m_IsMoving;
     private Vector3 m_MoveTarget;
     private Animator m_Animator;
@@ -45,24 +44,6 @@ public class PlayerController : MonoBehaviour, ICharacterMover
         m_MoveTarget = m_Board.CellToWorld(cell);
     }
 
-    private void MoveTo(Vector2Int cell, bool immediate)
-    {
-        m_CellPosition = cell;
-
-        if (immediate)
-        {
-            m_IsMoving = false;
-            transform.position = m_Board.CellToWorld(m_CellPosition);
-        }
-        else
-        {
-            m_IsMoving = true;
-            m_MoveTarget = m_Board.CellToWorld(m_CellPosition);
-        }
-        
-        m_Animator.SetBool("Moving", m_IsMoving);
-    }
-
 
     private void Update()
     {
@@ -79,9 +60,6 @@ public class PlayerController : MonoBehaviour, ICharacterMover
             {
                 m_IsMoving = false;
                 m_Animator.SetBool("Moving", false);
-                var cellData = m_Board.GetCellData(m_CellPosition);
-                if (cellData.ContainedObject != null)
-                    cellData.ContainedObject.PlayerEntered();
             }
 
             return;
@@ -96,8 +74,6 @@ public class PlayerController : MonoBehaviour, ICharacterMover
 
             return;
         }
-        Vector2Int newCellTarget = m_CellPosition;
-        bool hasMoved = false;
 
         if (Keyboard.current.upArrowKey.wasPressedThisFrame)
         {
@@ -114,31 +90,6 @@ public class PlayerController : MonoBehaviour, ICharacterMover
         else if (Keyboard.current.leftArrowKey.wasPressedThisFrame)
         {
             m_PlayerMovement.Move(Vector2Int.left);
-        }
-
-        if (hasMoved)
-        {
-            //check if the new position is passable, then move there if it is.
-            CellData cellData = m_Board.GetCellData(newCellTarget);
-
-            if (cellData != null && cellData.Passable)
-            {
-                GameManager.Instance.TurnManager.Tick();
-
-                if (cellData.ContainedObject == null)
-                {
-                    MoveTo(newCellTarget, false);
-                }
-                else if (cellData.ContainedObject.PlayerWantsToEnter())
-                {
-                    MoveTo(newCellTarget, false);
-                    cellData.ContainedObject.PlayerEntered();
-                }
-                else
-                {
-                    m_Animator.SetTrigger("Attack");
-                }
-            }
         }
     }
     public void GameOver()
