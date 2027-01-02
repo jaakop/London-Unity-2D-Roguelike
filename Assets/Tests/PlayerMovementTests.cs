@@ -7,13 +7,16 @@ public class PlayerMovementTests
 	private PlayerMovement playerMovement;
 	private Mock<IBoard> boardMock;
 	private Mock<ICharacterMover> characterMoverMock;
+    private Mock<ITurnManager> turnManagerMock;
 
 	[SetUp]
 	public void SetUp()
 	{
 		boardMock = new Mock<IBoard>();
         characterMoverMock = new Mock<ICharacterMover>();
-        playerMovement = new PlayerMovement(boardMock.Object, characterMoverMock.Object, new Vector2Int(1,1));
+        turnManagerMock = new Mock<ITurnManager>();
+        
+        playerMovement = new PlayerMovement(boardMock.Object, characterMoverMock.Object, turnManagerMock.Object, new Vector2Int(1,1));
 	}
 
     [Test]

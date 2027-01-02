@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class TurnManager
+public class TurnManager : ITurnManager
 {
     public event System.Action OnTick;
 
@@ -8,20 +8,20 @@ public class TurnManager
 
     public bool Waiting = false;
 
-   public TurnManager()
-   {
-       m_TurnCount = 1;
-   }
+    public TurnManager()
+    {
+        m_TurnCount = 1;
+    }
 
-   public void Tick()
-   {
-       m_TurnCount += 1;
-       
-       if(OnTick != null)
+    public void Tick()
+    {
+        m_TurnCount += 1;
+
+        if (OnTick != null)
         {
             OnTick.Invoke();
         }
 
-       Debug.Log("Current turn count : " + m_TurnCount);
-   }
+        Debug.Log("Current turn count : " + m_TurnCount);
+    }
 }

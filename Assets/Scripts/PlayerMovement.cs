@@ -4,14 +4,16 @@ public class PlayerMovement
 {
     private IBoard m_Board;
     private ICharacterMover m_CharacterMover;
+	private ITurnManager m_TurnManager;
 
     private Vector2Int m_CellPosition;
     public Vector2Int CellPosition => m_CellPosition; 
     
-    public PlayerMovement(IBoard board, ICharacterMover characterMover, Vector2Int startingPosition)
+    public PlayerMovement(IBoard board, ICharacterMover characterMover, ITurnManager turnManager, Vector2Int startingPosition)
     {
         m_Board = board;
         m_CharacterMover = characterMover;
+        m_TurnManager = turnManager;
         m_CellPosition = startingPosition; // Initialize starting position
 
         m_CharacterMover.MoveImmediate(m_CellPosition);
@@ -24,7 +26,7 @@ public class PlayerMovement
         CellData cellData = m_Board.GetCellData(newCellTarget);
         if (cellData != null && cellData.Passable)
         {
-            GameManager.Instance.TurnManager.Tick();
+            m_TurnManager.Tick();
             if(cellData.ContainedObject != null)
             {
                 if(cellData.ContainedObject.PlayerWantsToEnter())

@@ -30,7 +30,7 @@ public class PlayerController : MonoBehaviour, ICharacterMover
     public void Spawn(BoardManager boardManager, Vector2Int cell)
     {
         m_Board = boardManager;
-        m_PlayerMovement = new PlayerMovement(m_Board, this, cell);
+        m_PlayerMovement = new PlayerMovement(m_Board, this, GameManager.Instance.TurnManager, cell);
     }
 
     public void MoveImmediate(Vector2Int cell)
