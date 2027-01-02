@@ -1,15 +1,16 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, ICharacterMover
 {
+    private PlayerMovement m_PlayerMovement;
     private BoardManager m_Board;
     private Vector2Int m_CellPosition;
     private bool m_IsMoving;
     private Vector3 m_MoveTarget;
     private Animator m_Animator;
 
-    public Vector2Int Cell => m_CellPosition;
+    public Vector2Int Cell => m_PlayerMovement.CellPosition;
 
     [SerializeField]
     private float MoveSpeed = 1;
@@ -29,10 +30,22 @@ public class PlayerController : MonoBehaviour
     public void Spawn(BoardManager boardManager, Vector2Int cell)
     {
         m_Board = boardManager;
-        MoveTo(cell, true);
+        m_PlayerMovement = new PlayerMovement(m_Board, this, cell);
     }
 
-    public void MoveTo(Vector2Int cell, bool immediate)
+    public void MoveImmediate(Vector2Int cell)
+    {
+        m_IsMoving = false;
+        transform.position = m_Board.CellToWorld(cell);
+    }
+
+    public void MoveSmooth(Vector2Int cell)
+    {
+        m_IsMoving = true;
+        m_MoveTarget = m_Board.CellToWorld(cell);
+    }
+
+    private void MoveTo(Vector2Int cell, bool immediate)
     {
         m_CellPosition = cell;
 
@@ -88,23 +101,19 @@ public class PlayerController : MonoBehaviour
 
         if (Keyboard.current.upArrowKey.wasPressedThisFrame)
         {
-            newCellTarget.y += 1;
-            hasMoved = true;
+            m_PlayerMovement.Move(Vector2Int.up);
         }
         else if (Keyboard.current.downArrowKey.wasPressedThisFrame)
         {
-            newCellTarget.y -= 1;
-            hasMoved = true;
+            m_PlayerMovement.Move(Vector2Int.down);
         }
         else if (Keyboard.current.rightArrowKey.wasPressedThisFrame)
         {
-            newCellTarget.x += 1;
-            hasMoved = true;
+            m_PlayerMovement.Move(Vector2Int.right);
         }
         else if (Keyboard.current.leftArrowKey.wasPressedThisFrame)
         {
-            newCellTarget.x -= 1;
-            hasMoved = true;
+            m_PlayerMovement.Move(Vector2Int.left);
         }
 
         if (hasMoved)

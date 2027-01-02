@@ -35,7 +35,7 @@ public partial class BoardManager : MonoBehaviour, IBoard
             for (int x = 0; x < Width; ++x)
             {
                 Tile tile;
-                m_BoardData[x, y] = new CellData();
+                m_BoardData[x, y] = new CellData(true);
 
                 if (x == 0 || y == 0 || x == Width - 1 || y == Height - 1)
                 {
@@ -140,7 +140,7 @@ public partial class BoardManager : MonoBehaviour, IBoard
     {
         CellData data = m_BoardData[coord.x, coord.y];
         obj.transform.position = CellToWorld(coord);
-        data.ContainedObject = obj;
+        data.SetContainedObject(obj);
         obj.Init(coord);
     }
 

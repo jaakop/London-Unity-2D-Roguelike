@@ -7,4 +7,6 @@ public interface ICellObject
     bool PlayerWantsToEnter();
     
     GameObject gameObject { get; }
+
+    event System.Action OnDestroyed;
 }

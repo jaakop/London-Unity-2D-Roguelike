@@ -22,9 +22,10 @@ public class Enemy : CellObject
         m_Animator = GetComponent<Animator>();
     }
 
-    private void OnDestroy()
+    protected override void OnDestroy()
     {
         GameManager.Instance.TurnManager.OnTick -= TurnHappened;
+        base.OnDestroy();
     }
 
     public override void Init(Vector2Int coord)
@@ -77,10 +78,10 @@ public class Enemy : CellObject
 
         //remove enemy from current cell
         var currentCell = board.GetCellData(m_Cell);
-        currentCell.ContainedObject = null;
+        currentCell.SetContainedObject(null);
 
         //add it to the next cell
-        targetCell.ContainedObject = this;
+        targetCell.SetContainedObject(this);
         m_Cell = coord;
 
         if (immediate)
